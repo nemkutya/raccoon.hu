@@ -212,3 +212,24 @@ h3 {
   }
 }
 
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 2rem;
+  margin-top: 2rem;
+  border-top: 1px solid var(--card-border);
+  background: rgba(15, 17, 21, 0.5);
+  backdrop-filter: blur(10px);
+}
+.footer p {
+  margin-bottom: 0.5rem;
+}
+.footer a {
+  color: var(--accent-color);
+  text-decoration: none;
+  font-weight: 500;
+}
+.footer a:hover {
+  text-decoration: underline;
+}

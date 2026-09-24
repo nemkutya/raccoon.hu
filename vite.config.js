@@ -6,7 +6,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
-        portfolio: resolve(import.meta.dirname, 'portfolio.html'),
+        portfolio: resolve(import.meta.dirname, 'portfolio/index.html'),
       },
     },
   },
