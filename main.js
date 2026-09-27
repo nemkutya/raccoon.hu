@@ -31,16 +31,12 @@ document.addEventListener("DOMContentLoaded", () => {
             this.y = Math.random() * height;
             // Emojis size variation
             this.size = Math.random() * 15 + 10; 
-            this.baseX = this.x;
-            this.baseY = this.y;
-            this.density = (Math.random() * 30) + 1;
+            
+            // Random floating velocity
+            this.vx = (Math.random() - 0.5) * 1.5;
+            this.vy = (Math.random() - 0.5) * 1.5;
+
             this.emoji = '🦝';
-            
-            // Random slow drift
-            this.speedX = (Math.random() - 0.5) * 0.5;
-            this.speedY = (Math.random() - 0.5) * 0.5;
-            
-            // For emoji rendering
             this.opacity = Math.random() * 0.5 + 0.1;
         }
 
@@ -52,43 +48,43 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         update() {
-            // Constant drifting
-            this.baseX += this.speedX;
-            this.baseY += this.speedY;
+            // Slight random wandering
+            this.vx += (Math.random() - 0.5) * 0.1;
+            this.vy += (Math.random() - 0.5) * 0.1;
 
-            // Screen wrap
-            if (this.baseX > width + 50) this.baseX = -50;
-            if (this.baseX < -50) this.baseX = width + 50;
-            if (this.baseY > height + 50) this.baseY = -50;
-            if (this.baseY < -50) this.baseY = height + 50;
+            // Speed limit so they don't fly off too fast
+            const maxSpeed = 1.2;
+            const currentSpeed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
+            if (currentSpeed > maxSpeed) {
+                this.vx = (this.vx / currentSpeed) * maxSpeed;
+                this.vy = (this.vy / currentSpeed) * maxSpeed;
+            }
 
+            // Mouse repulsion
             let dx = mouse.x - this.x;
             let dy = mouse.y - this.y;
             let distance = Math.sqrt(dx * dx + dy * dy);
             
-            // Mouse repulsion
             if (distance < mouse.radius) {
-                let forceDirectionX = dx / distance;
-                let forceDirectionY = dy / distance;
                 let force = (mouse.radius - distance) / mouse.radius;
-                
-                // Pushing away
-                let directionX = forceDirectionX * force * this.density;
-                let directionY = forceDirectionY * force * this.density;
-                
-                this.x -= directionX;
-                this.y -= directionY;
-            } else {
-                // Return to base position
-                if (this.x !== this.baseX) {
-                    let dx = this.x - this.baseX;
-                    this.x -= dx / 15;
-                }
-                if (this.y !== this.baseY) {
-                    let dy = this.y - this.baseY;
-                    this.y -= dy / 15;
-                }
+                // push away
+                this.vx -= (dx / distance) * force * 0.8;
+                this.vy -= (dy / distance) * force * 0.8;
             }
+
+            // Apply friction gently
+            this.vx *= 0.99;
+            this.vy *= 0.99;
+
+            // Apply velocity to position
+            this.x += this.vx;
+            this.y += this.vy;
+
+            // Screen wrap around (smooth edges)
+            if (this.x > width + 50) this.x = -50;
+            if (this.x < -50) this.x = width + 50;
+            if (this.y > height + 50) this.y = -50;
+            if (this.y < -50) this.y = height + 50;
         }
     }
 
@@ -121,4 +117,3 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     animate();
 });
-

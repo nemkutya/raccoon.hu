@@ -8,6 +8,7 @@ export default defineConfig({
         main: resolve(import.meta.dirname, 'index.html'),
         portfolio: resolve(import.meta.dirname, 'portfolio/index.html'),
         zene: resolve(import.meta.dirname, 'zene/index.html'),
+        notfound: resolve(import.meta.dirname, '404.html'),
       },
     },
   },
