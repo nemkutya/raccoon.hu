@@ -13,6 +13,7 @@ export default defineConfig({
     },
   },
   server: {
+    host: '127.0.0.1',
     allowedHosts: ['raccoon.hu', 'www.raccoon.hu'],
   },
 })
