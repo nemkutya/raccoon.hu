@@ -17,3 +17,4 @@ export default defineConfig({
     allowedHosts: ['raccoon.hu', 'www.raccoon.hu'],
   },
 })
+
